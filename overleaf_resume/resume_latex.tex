@@ -1,0 +1,207 @@
+%-------------------------
+% Resume in LaTeX
+% Hrishikesh R Prasad
+%-------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{fontawesome5}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[colorlinks=true, urlcolor=blue]{hyperref} % <-- Blue clickable links
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{multicol}
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.45in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}
+  {\scshape\raggedright\large\bfseries}
+  {}
+  {0em}
+  {}
+  [\color{black}\titlerule]
+
+\titlespacing{\section}{0pt}{4pt}{4pt}
+
+\pdfgentounicode=1
+
+%------------- Custom Commands --------------
+\newcommand{\resumeItem}[1]{\item\normalsize{#1 \vspace{-3.5pt}}}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+  \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & \textbf{\normalsize #2} \\
+    \textit{\normalsize #3} & \textit{\normalsize #4} \\
+  \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+  \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+    \normalsize #1 & \textbf{\normalsize #2} \\
+  \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.3in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]} 
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+%------------- Document Start --------------
+\begin{document}
+
+%------------- Header --------------
+\begin{center}
+  {\huge \scshape Hrishikesh R Prasad}
+\end{center}
+
+\vspace{6pt}
+
+\noindent
+\begin{minipage}[t]{0.5\textwidth}
+  \href{mailto:rprasadhrishikesh@gmail.com}
+  {\textcolor{black}{\faEnvelope~rprasadhrishikesh@gmail.com}} \\
+  \href{https://github.com/Hrishikesh-Prasad-R}
+  {\textcolor{black}{\faGithub~github.com/Hrishikesh-Prasad-R}}
+\end{minipage}%
+\begin{minipage}[t]{0.5\textwidth}
+  \raggedleft
+  \href{https://hrishikesh-r-prasad.vercel.app/}
+  {\textcolor{black}{\faGlobe~hrishikesh-r-prasad.vercel.app}} \\
+
+  \href{https://linkedin.com/in/hrishikeshrprasad}
+  {\textcolor{black}{\faLinkedin~linkedin.com/in/hrishikeshrprasad}}
+\end{minipage}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {B.M.S. College of Engineering, Bangalore}{2027}
+    {Bachelor of Engineering in Computer Science and Engineering}{CGPA: 9.33 (till date)}
+
+  \resumeSubheading
+    {Sri Kumaran Children's Home Composite Junior College}{2023}
+    {PCMC Stream}{Percentage: 90.1\%}
+
+  \resumeSubheading
+    {B.N.M. Public School}{2021}
+    {Secondary Education (ICSE)}{Percentage: 90.3\%}
+
+\resumeSubHeadingListEnd
+
+%-----------EXPERIENCE----------- 
+\section{Experience}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{AI Engineering Intern}{Aug 2026 -- Present}
+{Kobie Marketing}{Bengaluru}
+\resumeItemListStart
+
+\resumeItem{Contributing to \textbf{KLICs} (Kobie Loyalty Interaction Cues), Kobie's agentic capability that turns customer profiles into real-time engagement signals.}
+
+\resumeItem{Working in the ML Engineering team on production loyalty systems. Joined after placing 2nd at the Kobie Launchpad Hackathon (InfoVac).}
+
+\resumeItemListEnd
+
+\resumeSubheading
+{Project Intern - Career Preview Program \href{https://github.com/Nischay912/Jenkins_HA_K8s}{\faGithub}}{Mar 2026 -- June 2026}
+{Hewlett Packard Enterprise (HPE)}{}
+\resumeItemListStart
+
+\resumeItem{Implemented a \textbf{High Availability Jenkins} architecture on Kubernetes using \textbf{StatefulSets}, with custom \textbf{leader election} on the Kubernetes Lease API and sidecar containers for active-standby controller management.}
+
+\resumeItem{Automatic controller failover within \textbf{30 seconds} for resilient CI/CD, ensuring a \textbf{single active Jenkins instance}, preserving pipeline state on shared persistent storage, and supporting \textbf{Helm-based deployments}.}
+
+\resumeItemListEnd
+
+\resumeSubheading{Machine Learning Project Intern}{Apr 2025 -- Sept 2025}{IEEE Computer Society Bangalore Chapter}{}
+\resumeItemListStart
+
+\resumeItem{Developed a \textbf{multilingual cyberbullying detection and toxicity rephrasing system} using \textbf{mBERT, RoBERTa} for toxicity detection and \textbf{T5-base}, achieving \textbf{87.3\% F1} (Dravidian) and \textbf{84\% F1} (English).}
+
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}\vspace{-5pt}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{\textbf{\href{https://infovac-kobie.vercel.app/}{InfoVac}
+\hspace{0.15em}\href{https://github.com/Hrishikesh-Prasad-R/info-vac}{\faGithub}
+\hspace{0.15em}\href{https://infovac-kobie.vercel.app/}{\faIcon{external-link-alt}}
+\hspace{0.4em}$|$\hspace{0.4em}\emph{LangGraph, FastAPI, PostgreSQL, Qdrant, Gemini API}}}{Jul 2026}
+\resumeItemListStart
+  \resumeItem{Built an \textbf{agentic competitive intelligence platform} with LangGraph and \textbf{Pydantic} for evidence-backed analysis of live web data, with deterministic verification and citation tracking.}
+
+\resumeItem{Implemented hybrid retrieval, schema-validated extraction, automated PDF generation and source traceability.}
+\resumeItemListEnd\vspace{-13pt}
+
+
+\resumeProjectHeading
+{\textbf{\href{https://iitm-visa-hackathon.onrender.com/}{GenAI Data Quality Agent}
+\hspace{0.15em}\href{https://github.com/Hrishikesh-Prasad-R/IITM-VISA-Hackathon}{\faGithub}
+\hspace{0.15em}\href{https://iitm-visa-hackathon.onrender.com/}{\faIcon{external-link-alt}}
+\hspace{0.4em}$|$\hspace{0.4em}\emph{Python, FastAPI, Gemini API}}}{Jan 2026}
+\resumeItemListStart
+  \resumeItem{\textbf{Top 11 Finalist, IIT-M VISA AI Hackathon 2026} among 450+ teams.}
+  \resumeItem{Designed a \textbf{rule-first deterministic validation pipeline} for financial data quality, with failure-resilient error isolation, audit logging, and controlled LLM decision-making for correctness, control, and explainability.}
+\resumeItemListEnd\vspace{2pt}
+
+\resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.3in, itemsep=0pt, topsep=2pt, parsep=0pt, partopsep=0pt]
+  \item \textbf{Languages:} Python, JavaScript, SQL
+
+\item \textbf{AI / ML:} PyTorch, HuggingFace, LangGraph, RAG, Transformers, Pydantic, Multi-Agent Systems
+
+\item \textbf{Frameworks \& Tools:} FastAPI, PostgreSQL, Qdrant, REST APIs, Git, Docker, Kubernetes, Jenkins, Linux
+\end{itemize}\vspace{-2 pt}
+
+%-----------LEADERSHIP & ACHIEVEMENTS-----------
+\section{Leadership \& Achievements}
+\begin{itemize}[itemsep=2pt, leftmargin=0.3in]
+    \item \textbf{2nd Place - Kobie Launchpad Hackathon (Competitive Intelligence Agent)} \hfill \textbf{Jul 2026}\\
+      Won \textbf{Rs. 75,000} and received an \textbf{internship offer at Kobie}.
+      
+  \item \textbf{Top 11 Finalist - IIT-M VISA AI Hackathon 2026} \hfill \textbf{Jan 2026}
+
+  \item \textbf{Selected Participant - IISc Workshop on Computer Systems and Machine Learning} \hfill \textbf{2026}
+
+  \item \textbf{Secretary \& Treasurer - CodeIO, CSE Technical Club} \hfill \textbf{Sept 2025 -- May 2026}\\
+  Organized \textbf{Athernex}, a national-level \textbf{24-hour hackathon} with \textbf{over 1,500 registrations}.
+
+  \item \textbf{1st Place - Data Dashboarding Competition, Phase Shift 2025, BMSCE} \hfill \textbf{Sept 2025}\\
+  Won \textbf{Rs. 5,000} and an \textbf{internship opportunity at Altair}.
+\end{itemize}
+\end{document}
