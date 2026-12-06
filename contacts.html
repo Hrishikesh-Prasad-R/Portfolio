@@ -44,9 +44,8 @@
             <h2>Let's connect</h2>
             <p>Have a question or want to collaborate? Feel free to reach out.</p>
             <p class="contact-direct">Or email me directly: <a href="mailto:rprasadhrishikesh@gmail.com">rprasadhrishikesh@gmail.com</a></p>
-            <!-- Sent through FormSubmit (formsubmit.co, AJAX endpoint). The first real submission triggers a one-time
-                 activation email from FormSubmit to rprasadhrishikesh@gmail.com; click its activation link once,
-                 otherwise messages will not be delivered. -->
+            <!-- Sent through Web3Forms (api.web3forms.com). The access key below is meant to be public: it can only
+                 deliver mail to the address it was created for. No activation step is needed. -->
             <form id="contactForm">
                 <div class="hp-field" aria-hidden="true">
                     <label for="_honey">Leave this field empty</label>
@@ -74,6 +73,7 @@
                     var btn = document.getElementById('submitBtn');
                     var statusEl = document.getElementById('formStatus');
                     var ownerEmail = 'rprasadhrishikesh@gmail.com';
+                    var accessKey = '70e9f416-dfb9-46d7-97fe-41eaf1c9bc97';
 
                     function showSuccess() {
                         statusEl.className = 'form-status form-status-ok';
@@ -108,19 +108,19 @@
                         statusEl.className = 'form-status';
                         statusEl.textContent = '';
 
-                        fetch('https://formsubmit.co/ajax/' + ownerEmail, {
+                        fetch('https://api.web3forms.com/submit', {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',
                                 'Accept': 'application/json'
                             },
                             body: JSON.stringify({
+                                access_key: accessKey,
                                 name: name,
                                 email: email,
                                 message: message,
-                                _subject: 'Portfolio message from ' + name,
-                                _template: 'table',
-                                _honey: ''
+                                subject: 'Portfolio message from ' + name,
+                                from_name: 'Portfolio contact form'
                             })
                         })
                             .then(function (res) {
