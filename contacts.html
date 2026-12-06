@@ -30,7 +30,8 @@
             <div class="non-image">
                 <a href="/">Home</a>
                 <a href="/about">About</a>
-                <a href="/contact">Contact</a>
+                <a href="/projects">Projects</a>
+                <a href="/contacts">Contact</a>
             </div>
         </div>
     </header>
@@ -42,7 +43,15 @@
         <div class="contact-form-container">
             <h2>Let's connect</h2>
             <p>Have a question or want to collaborate? Feel free to reach out.</p>
+            <p class="contact-direct">Or email me directly: <a href="mailto:rprasadhrishikesh@gmail.com">rprasadhrishikesh@gmail.com</a></p>
+            <!-- Sent through FormSubmit (formsubmit.co, AJAX endpoint). The first real submission triggers a one-time
+                 activation email from FormSubmit to rprasadhrishikesh@gmail.com; click its activation link once,
+                 otherwise messages will not be delivered. -->
             <form id="contactForm">
+                <div class="hp-field" aria-hidden="true">
+                    <label for="_honey">Leave this field empty</label>
+                    <input type="text" id="_honey" name="_honey" tabindex="-1" autocomplete="off">
+                </div>
                 <div class="input-group">
                     <label for="name">Name</label>
                     <input type="text" id="name" name="name" required placeholder="Your name">
@@ -57,34 +66,88 @@
                 </div>
                 <button type="submit" id="submitBtn">Send Message</button>
             </form>
+            <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
 
             <script>
-                document.getElementById('contactForm').addEventListener('submit', function(e) {
-                    e.preventDefault(); // Stop it from going to the dead PHP link
-                    
-                    const btn = document.getElementById('submitBtn');
-                    const originalText = btn.innerText;
-                    
-                    // Show loading state
-                    btn.innerText = "Sending...";
-                    btn.disabled = true;
-                    
-                    // Fake delay for realism
-                    setTimeout(() => {
-                        alert("Message sent successfully! (Not really, but thanks for clicking!)");
-                        this.reset(); // Clear the form
-                        
-                        // Reset button
-                        btn.innerText = originalText;
-                        btn.disabled = false;
-                    }, 1500);
-                });
+                (function () {
+                    var form = document.getElementById('contactForm');
+                    var btn = document.getElementById('submitBtn');
+                    var statusEl = document.getElementById('formStatus');
+                    var ownerEmail = 'rprasadhrishikesh@gmail.com';
+
+                    function showSuccess() {
+                        statusEl.className = 'form-status form-status-ok';
+                        statusEl.textContent = 'Thanks, your message was sent.';
+                    }
+
+                    function showError() {
+                        statusEl.className = 'form-status form-status-error';
+                        statusEl.textContent = 'That did not go through. Please email me directly at ';
+                        var link = document.createElement('a');
+                        link.href = 'mailto:' + ownerEmail;
+                        link.textContent = ownerEmail;
+                        statusEl.appendChild(link);
+                        statusEl.appendChild(document.createTextNode('.'));
+                    }
+
+                    form.addEventListener('submit', function (e) {
+                        e.preventDefault();
+
+                        // Honeypot: real users never fill this, so stop silently if it has a value.
+                        if (form.elements['_honey'].value) {
+                            return;
+                        }
+
+                        var name = form.elements['name'].value.trim();
+                        var email = form.elements['email'].value.trim();
+                        var message = form.elements['message'].value.trim();
+                        var originalText = btn.textContent;
+
+                        btn.disabled = true;
+                        btn.textContent = 'Sending...';
+                        statusEl.className = 'form-status';
+                        statusEl.textContent = '';
+
+                        fetch('https://formsubmit.co/ajax/' + ownerEmail, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                name: name,
+                                email: email,
+                                message: message,
+                                _subject: 'Portfolio message from ' + name,
+                                _template: 'table',
+                                _honey: ''
+                            })
+                        })
+                            .then(function (res) {
+                                return res.json().catch(function () { return {}; }).then(function (data) {
+                                    if (res.ok && (data.success === true || data.success === 'true')) {
+                                        form.reset();
+                                        showSuccess();
+                                    } else {
+                                        showError();
+                                    }
+                                });
+                            })
+                            .catch(function () {
+                                showError();
+                            })
+                            .then(function () {
+                                btn.disabled = false;
+                                btn.textContent = originalText;
+                            });
+                    });
+                })();
             </script>
         </div>
     </div>
 
     <footer>
-        <span>&copy; 2025 Hrishikesh R Prasad</span>
+        <span>&copy; 2026 Hrishikesh R Prasad</span>
         <div class="footer-icons">
             <p>Get in Touch</p>
             <a href="https://www.instagram.com/hrishikesh.r.p/" target="_blank" aria-label="Instagram" class="instagram-icon">

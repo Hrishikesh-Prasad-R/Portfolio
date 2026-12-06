@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 505" width="1024" height="505" role="img" aria-labelledby="t d">
+  <title id="t">High availability Jenkins on Kubernetes</title>
+  <desc id="d">Two Jenkins controllers run as StatefulSet pods. A leader-election sidecar in each competes for a Kubernetes Lease. Controller A holds it and is active, Controller B is on standby. Both use shared persistent storage for pipeline state. If the active one dies, the standby takes the lease within 30 seconds.</desc>
+  <style>
+    text { font-family: Consolas, "Courier New", monospace; fill: #f5f4f1; }
+    .mut { fill: #b9b5ab; }
+    .acc { fill: #f0a98d; }
+    .box { fill: none; stroke: #6b665c; stroke-width: 1.5; }
+    .act { fill: none; stroke: #f0a98d; stroke-width: 2.5; }
+    .sb  { fill: none; stroke: #6b665c; stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .ln  { stroke: #f0a98d; stroke-width: 2; fill: none; }
+    .lnd { stroke: #6b665c; stroke-width: 1.5; fill: none; stroke-dasharray: 5 5; }
+  </style>
+  <rect width="1024" height="505" fill="#1c1a17"/>
+
+  <text x="40" y="44" font-size="15" class="mut">deployed with Helm</text>
+
+  <!-- Lease -->
+  <rect x="362" y="24" width="300" height="66" rx="6" class="box"/>
+  <text x="512" y="52" font-size="19" text-anchor="middle" font-weight="bold">Kubernetes Lease</text>
+  <text x="512" y="74" font-size="14" text-anchor="middle" class="mut">whoever holds it is the leader</text>
+
+  <!-- Controller A (active) -->
+  <rect x="80" y="165" width="360" height="150" rx="6" class="act"/>
+  <text x="104" y="198" font-size="19" font-weight="bold">Controller A</text>
+  <text x="104" y="219" font-size="14" class="mut">Jenkins, StatefulSet pod</text>
+  <text x="416" y="198" font-size="14" text-anchor="end" class="acc" font-weight="bold">ACTIVE</text>
+  <rect x="104" y="244" width="312" height="44" rx="4" class="box"/>
+  <text x="260" y="271" font-size="15" text-anchor="middle">sidecar: leader election</text>
+
+  <!-- Controller B (standby) -->
+  <rect x="584" y="165" width="360" height="150" rx="6" class="sb"/>
+  <text x="608" y="198" font-size="19" font-weight="bold">Controller B</text>
+  <text x="608" y="219" font-size="14" class="mut">Jenkins, StatefulSet pod</text>
+  <text x="920" y="198" font-size="14" text-anchor="end" class="mut" font-weight="bold">STANDBY</text>
+  <rect x="608" y="244" width="312" height="44" rx="4" class="box"/>
+  <text x="764" y="271" font-size="15" text-anchor="middle">sidecar: leader election</text>
+
+  <!-- Sidecars to Lease -->
+  <path d="M260 244 C260 160 420 150 430 90" class="ln"/>
+  <path d="M764 244 C764 160 604 150 594 90" class="lnd"/>
+  <text x="196" y="140" font-size="13" class="acc">holds + renews</text>
+  <text x="780" y="140" font-size="13" class="mut">waits for it</text>
+
+  <!-- Storage -->
+  <path d="M260 315 L260 396" class="ln"/>
+  <path d="M764 315 L764 396" class="lnd"/>
+  <text x="512" y="362" font-size="15" text-anchor="middle" class="acc">active one dies, standby takes the lease in 30 s or less</text>
+  <rect x="80" y="396" width="864" height="64" rx="6" class="box"/>
+  <text x="512" y="424" font-size="18" text-anchor="middle" font-weight="bold">Shared persistent storage</text>
+  <text x="512" y="446" font-size="14" text-anchor="middle" class="mut">pipeline state, so the standby resumes from the same state</text>
+</svg>

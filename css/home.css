@@ -1,0 +1,1763 @@
+/* Home final: shared base for variants A, B and C.
+   Load after style.css. Home page styles (badge-led layout).
+   Everything is scoped under body.hf-home and uses hf- classes. The hero
+   keeps its photo, dashed ring, eyebrow, name, paragraph and buttons; this
+   file only scales them on mid-size screens, adds the ID badge beside them,
+   and styles the sections below (medals, pillars, milestones, projects,
+   contact). */
+
+body.hf-home {
+  --hf-ink: #1c1a17;
+  --hf-muted: #57534c;
+  --hf-line: #d4d3cf;
+  --hf-accent: #c45d3a;
+  --hf-accent-text: #a84a2d;
+  --hf-cream: #f5ead8;
+  --hf-paper: #ffffff;
+  --hf-soft: #ebe8e2;
+  --hf-wrap: 1264px;
+  --hf-pad: 32px;
+  --hf-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Hero scale, overridden per breakpoint */
+  --hf-photo: 380px;
+  --hf-badge-w: 176px;
+  --hf-gap: 64px;
+}
+
+/* ==========================
+   Utilities
+   ========================== */
+body.hf-home .hf-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body.hf-home .hf-skip {
+  position: absolute;
+  top: -80px;
+  left: 16px;
+  z-index: 300;
+  padding: 10px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--hf-ink);
+  border-radius: 8px;
+}
+
+body.hf-home .hf-skip:focus {
+  top: 12px;
+  color: #ffffff;
+}
+
+body.hf-home a:focus-visible {
+  outline: 3px solid var(--hf-accent-text);
+  outline-offset: 3px;
+}
+
+body.hf-home .hf-main {
+  display: block;
+  width: 100%;
+}
+
+body.hf-home .hf-wrap {
+  width: 100%;
+  max-width: calc(var(--hf-wrap) + var(--hf-pad) * 2);
+  margin: 0 auto;
+  padding: 0 var(--hf-pad);
+}
+
+body.hf-home .hf-main ul,
+body.hf-home .hf-main ol {
+  list-style: none;
+}
+
+body.hf-home .hf-main p {
+  max-width: none;
+}
+
+/* ==========================
+   Hero: same pieces, laid out on a grid
+   ========================== */
+body.hf-home .hero {
+  min-height: 0;
+}
+
+/* Badge column and the strip under the hero (medals or pillars) */
+body.hf-home .hf-badge-col,
+body.hf-home .hf-strip {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+/* Desktop and laptop, from 1000px: photo, text and badge on one row */
+@media (min-width: 1000px) {
+  body.hf-home {
+    /* 260px at 1000 wide, the original 380px from 1300 wide up */
+    --hf-photo: clamp(260px, 40vw - 140px, 380px);
+    --hf-badge-w: clamp(148px, 13vw, 176px);
+    --hf-gap: clamp(28px, 3.6vw, 64px);
+    --hf-hero-top: 20px;
+  }
+
+  /* Sections below line up with the hero row's outer edges */
+  body.hf-home {
+    --hf-wrap: calc(var(--hf-photo) + 580px + var(--hf-badge-w) + var(--hf-gap) * 2);
+    --hf-pad: clamp(30px, 3vw, 40px);
+  }
+
+  body.hf-home .hero {
+    display: grid;
+    grid-template-columns: var(--hf-photo) minmax(0, 580px) var(--hf-badge-w);
+    grid-template-areas:
+      "photo text badge"
+      "strip strip strip";
+    justify-content: center;
+    align-items: center;
+    column-gap: var(--hf-gap);
+    row-gap: 22px;
+    padding: var(--hf-hero-top) var(--hf-pad) 32px;
+  }
+
+  body.hf-home .suit-image {
+    grid-area: photo;
+    width: var(--hf-photo);
+    height: var(--hf-photo);
+  }
+
+  body.hf-home .home-text {
+    grid-area: text;
+    min-width: 0;
+  }
+
+  body.hf-home .heading-home {
+    font-size: clamp(2.75rem, 4.5vw, 3.75rem);
+  }
+
+  /* The lanyard hangs from the header rule */
+  body.hf-home .hf-badge-col {
+    grid-area: badge;
+    align-self: start;
+    margin-top: calc(var(--hf-hero-top) * -1);
+  }
+
+  body.hf-home .hf-strip {
+    grid-area: strip;
+    width: 100%;
+  }
+}
+
+/* Taller screens get a little more air above the row */
+@media (min-width: 1000px) and (min-height: 860px) {
+  body.hf-home {
+    --hf-hero-top: 44px;
+  }
+}
+
+/* Tablet, 769 to 999px: photo beside text, badge under the photo */
+@media (min-width: 769px) and (max-width: 999px) {
+  body.hf-home {
+    --hf-photo: clamp(236px, 29vw, 290px);
+    --hf-badge-w: 152px;
+  }
+
+  body.hf-home .hero {
+    display: grid;
+    grid-template-columns: var(--hf-photo) minmax(0, 1fr);
+    grid-template-areas:
+      "photo text"
+      "badge strip";
+    align-items: center;
+    column-gap: 40px;
+    row-gap: 40px;
+    padding: 36px 32px 40px;
+    overflow-x: clip;
+  }
+
+  body.hf-home .suit-image {
+    grid-area: photo;
+    width: var(--hf-photo);
+    height: var(--hf-photo);
+  }
+
+  body.hf-home .home-text {
+    grid-area: text;
+    min-width: 0;
+  }
+
+  body.hf-home .heading-home {
+    font-size: clamp(2.5rem, 5.3vw, 3.25rem);
+  }
+
+  body.hf-home .hf-badge-col {
+    grid-area: badge;
+    justify-self: center;
+    align-self: start;
+  }
+
+  body.hf-home .hf-strip {
+    grid-area: strip;
+    align-self: start;
+  }
+}
+
+/* Phones: style.css stacks the hero; keep the rotating ring's box
+   from widening the page, and centre the badge and strip */
+@media (max-width: 768px) {
+  body.hf-home .hero {
+    overflow-x: clip;
+    padding-bottom: 40px;
+  }
+
+  body.hf-home .hf-badge-col {
+    margin-top: 4px;
+  }
+
+  /* Line the strip up with the sections below (20px gutters) */
+  body.hf-home .hf-strip {
+    width: 100%;
+    max-width: 528px;
+    padding: 0 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* style.css gives the hero 8px gutters here; sections use 16px */
+  body.hf-home .hf-strip {
+    padding: 0 8px;
+  }
+}
+
+/* ==========================
+   ID badge on a lanyard. Sized in em off --hf-badge-w (176px = 16px).
+   ========================== */
+body.hf-home .hf-badge-col {
+  flex: none;
+  width: var(--hf-badge-w);
+  font-size: calc(var(--hf-badge-w) / 11);
+}
+
+body.hf-home .hf-badge-swing {
+  position: relative;
+  transform: rotate(3deg);
+  transform-origin: 50% 0;
+}
+
+/* The swing is started on hover but always plays to its end, so moving the
+   cursor away lets the badge settle instead of stopping with a jolt. */
+body.hf-home .hf-badge-swing.is-swinging {
+  animation: hf-swing 2.6s ease-in-out;
+}
+
+@keyframes hf-swing {
+  0% {
+    transform: rotate(3deg);
+  }
+  18% {
+    transform: rotate(-0.4deg);
+  }
+  40% {
+    transform: rotate(5.25deg);
+  }
+  62% {
+    transform: rotate(1.35deg);
+  }
+  82% {
+    transform: rotate(3.75deg);
+  }
+  100% {
+    transform: rotate(3deg);
+  }
+}
+
+body.hf-home .hf-lanyard {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 176 / 132;
+  margin-bottom: -1em;
+}
+
+body.hf-home .hf-badge {
+  position: relative;
+  padding: 2.125em 1em 1em;
+  color: var(--hf-cream);
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
+    var(--hf-ink);
+  border-radius: 0.875em;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.6),
+    0 24px 48px -18px rgba(28, 26, 23, 0.55),
+    0 6px 14px -6px rgba(28, 26, 23, 0.3);
+}
+
+body.hf-home .hf-badge-slot {
+  position: absolute;
+  top: 0.625em;
+  left: 50%;
+  width: 2.125em;
+  height: 0.4375em;
+  margin-left: -1.0625em;
+  background: #e9e5dd;
+  border-radius: 0.25em;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+body.hf-home .hf-badge-stripe {
+  position: absolute;
+  top: 1.5em;
+  left: 0;
+  right: 0;
+  height: 0.1875em;
+  background: var(--hf-accent);
+}
+
+body.hf-home .hf-badge p {
+  margin: 0;
+}
+
+body.hf-home .hf-badge-field {
+  font-family: var(--font-mono);
+  font-size: 0.5625em;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: #a59e92;
+}
+
+body.hf-home .hf-badge .hf-badge-name {
+  margin: 0.125em 0 0.75em;
+  font-family: var(--font-heading);
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--hf-cream);
+}
+
+body.hf-home .hf-badge .hf-badge-role {
+  margin-top: 0.1em;
+  font-family: var(--font-heading);
+  font-size: 1.3125em;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #e8875f;
+}
+
+body.hf-home .hf-badge .hf-badge-org {
+  display: flex;
+  align-items: center;
+  gap: 0.57em;
+  margin-top: 0.7em;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+body.hf-home .hf-badge-org::before {
+  content: "";
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  background: var(--hf-accent);
+  border-radius: 1px;
+}
+
+body.hf-home .hf-badge .hf-badge-edu {
+  margin-top: 0.9em;
+  padding-top: 0.7em;
+  border-top: 1px solid rgba(245, 234, 216, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.6875em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: #cfc7b9;
+}
+
+body.hf-home .hf-barcode {
+  /* Vector bars: they are anti-aliased the same way whether the badge is
+     swinging or at rest. A gradient looked jagged once the swing stopped. */
+  display: block;
+  width: 100%;
+  height: 1.5em;
+  margin-top: 0.625em;
+  color: rgba(245, 234, 216, 0.82);
+}
+
+/* ==========================
+   Medal shelf (variants A and C)
+   ========================== */
+body.hf-home .hf-shelf-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--hf-ink);
+}
+
+body.hf-home .hf-shelf-title span {
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--hf-muted);
+}
+
+body.hf-home .hf-shelf-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin-top: 12px;
+  padding: 16px 18px 18px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--hf-line);
+  border-radius: 8px;
+}
+
+/* A thin ledge under the medals */
+body.hf-home .hf-shelf-list::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -6px;
+  height: 6px;
+  background: linear-gradient(180deg, #ddd8cf, #eae6df);
+  border: 1px solid var(--hf-line);
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+}
+
+body.hf-home .hf-medal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+body.hf-home .hf-medal-art {
+  position: relative;
+  flex: none;
+  width: 72px;
+  height: 82px;
+  --hf-cy: 41.6%;
+}
+
+body.hf-home .hf-medal-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 6px rgba(28, 26, 23, 0.16));
+}
+
+body.hf-home .hf-medal-num {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--hf-cy);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+body.hf-home .hf-medal-num small {
+  margin-left: 1px;
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+body.hf-home .hf-medal-shield .hf-medal-art {
+  --hf-cy: 50%;
+}
+
+body.hf-home .hf-medal-shield .hf-medal-num {
+  flex-direction: column;
+  align-items: center;
+  font-size: 1.625rem;
+  color: var(--hf-cream);
+}
+
+body.hf-home .hf-medal-shield .hf-medal-num small {
+  margin: 0 0 3px;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e8875f;
+}
+
+body.hf-home .hf-medal-rosette .hf-medal-num {
+  color: var(--hf-accent-text);
+}
+
+body.hf-home .hf-medal-hex .hf-medal-art {
+  --hf-cy: 48%;
+}
+
+body.hf-home .hf-medal-hex .hf-medal-num {
+  font-size: 0.9375rem;
+  letter-spacing: -0.04em;
+  color: var(--hf-ink);
+}
+
+body.hf-home .hf-medal-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+body.hf-home .hf-medal-when {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--hf-accent-text);
+}
+
+body.hf-home .hf-medal-name {
+  margin-top: 1px;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+body.hf-home .hf-medal-note {
+  margin-top: 3px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--hf-muted);
+}
+
+body.hf-home .hf-nw {
+  white-space: nowrap;
+}
+
+/* From 1000px: one row of four on a long shelf */
+@media (min-width: 1000px) {
+  body.hf-home .hf-shelf {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+  }
+
+  body.hf-home .hf-shelf-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 18px;
+    margin-top: 0;
+    padding: 12px 18px 14px;
+  }
+
+  body.hf-home .hf-medal {
+    gap: 12px;
+  }
+
+  body.hf-home .hf-medal-art {
+    width: 62px;
+    height: 71px;
+  }
+
+  body.hf-home .hf-medal-num {
+    font-size: 1.3125rem;
+  }
+
+  body.hf-home .hf-medal-shield .hf-medal-num {
+    font-size: 1.4375rem;
+  }
+
+  body.hf-home .hf-medal-hex .hf-medal-num {
+    font-size: 0.8125rem;
+  }
+
+  body.hf-home .hf-medal-name {
+    font-size: 0.9375rem;
+  }
+
+  body.hf-home .hf-medal-note {
+    font-size: 0.78125rem;
+  }
+}
+
+/* Wide: title sits in its own column, medals full size */
+@media (min-width: 1200px) {
+  body.hf-home .hf-shelf {
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: center;
+  }
+
+  body.hf-home .hf-shelf-title {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  body.hf-home .hf-shelf-list {
+    gap: 0 20px;
+    padding: 12px 20px 14px;
+  }
+
+  body.hf-home .hf-medal-art {
+    width: 72px;
+    height: 82px;
+  }
+
+  body.hf-home .hf-medal-num {
+    font-size: 1.5rem;
+  }
+
+  body.hf-home .hf-medal-shield .hf-medal-num {
+    font-size: 1.625rem;
+  }
+
+  body.hf-home .hf-medal-hex .hf-medal-num {
+    font-size: 0.9375rem;
+  }
+
+  body.hf-home .hf-medal-name {
+    font-size: 1rem;
+  }
+
+  body.hf-home .hf-medal-note {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Phones and narrow tablets: 2 x 2, art above the words */
+@media (max-width: 880px) {
+  body.hf-home .hf-shelf-list {
+    gap: 20px 12px;
+    padding: 18px 12px 20px;
+  }
+
+  body.hf-home .hf-medal {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  body.hf-home .hf-medal-txt {
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  body.hf-home .hf-shelf-title {
+    justify-content: center;
+  }
+}
+
+/* ==========================
+   Pillars (variants B and C). Icon badge, mini art, label, note, chips.
+   ========================== */
+body.hf-home .hf-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+body.hf-home .hf-pillar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 20px 18px;
+  background: var(--hf-paper);
+  border: 1px solid var(--hf-line);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+body.hf-home .hf-pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+body.hf-home .hf-icon {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 50% 120%, rgba(196, 93, 58, 0.45) 0%, rgba(196, 93, 58, 0) 65%),
+    var(--hf-ink);
+  box-shadow:
+    0 0 0 4px rgba(196, 93, 58, 0.12),
+    0 12px 24px -10px rgba(196, 93, 58, 0.7);
+  color: var(--hf-accent);
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+body.hf-home .hf-icon::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(196, 93, 58, 0.35);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+body.hf-home .hf-icon .fa {
+  position: relative;
+  z-index: 1;
+}
+
+body.hf-home .hf-art {
+  flex: none;
+  display: block;
+  width: 96px;
+  height: 48px;
+  overflow: visible;
+}
+
+body.hf-home .hf-edge line {
+  stroke: #b3aea5;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+body.hf-home .hf-edge .hf-edge-loop {
+  stroke-dasharray: 2 3;
+}
+
+body.hf-home .hf-node {
+  fill: var(--hf-paper);
+  stroke: var(--hf-ink);
+  stroke-width: 1.5;
+}
+
+body.hf-home .hf-node-hot {
+  fill: var(--hf-accent);
+}
+
+body.hf-home .hf-node-ink {
+  fill: var(--hf-ink);
+}
+
+body.hf-home .hf-pod {
+  fill: var(--hf-soft);
+  stroke: #c9c5bd;
+  stroke-width: 1;
+}
+
+body.hf-home .hf-pod-lead {
+  fill: var(--hf-accent);
+}
+
+body.hf-home .hf-pod-standby {
+  fill: none;
+  stroke: var(--hf-accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2.5;
+}
+
+body.hf-home .hf-pod-dot {
+  fill: #ffffff;
+}
+
+body.hf-home .hf-bar {
+  fill: var(--hf-soft);
+  stroke: #c9c5bd;
+  stroke-width: 1;
+}
+
+body.hf-home .hf-bar-hot {
+  fill: var(--hf-accent);
+}
+
+body.hf-home .hf-bar-n {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--hf-muted);
+}
+
+body.hf-home .hf-bar-n-hot {
+  fill: #ffffff;
+}
+
+body.hf-home .hf-base {
+  stroke: var(--hf-ink);
+  stroke-width: 1;
+}
+
+body.hf-home .hf-pillar-label {
+  margin-top: 12px;
+  font-family: var(--font-heading);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+body.hf-home .hf-pillar-note {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--hf-muted);
+}
+
+body.hf-home .hf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+body.hf-home .hf-chips li {
+  padding: 2px 9px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--hf-ink);
+  background: var(--bg);
+  border: 1px solid var(--hf-line);
+  border-radius: 4px;
+}
+
+body.hf-home .hf-chips li.hf-chip-hot {
+  color: var(--hf-accent-text);
+  border-color: rgba(168, 74, 45, 0.4);
+  background: #fbf3ee;
+}
+
+/* Small mono eyebrow with a rule, for strips without a numbered head */
+body.hf-home .hf-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hf-muted);
+}
+
+body.hf-home .hf-eyebrow::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--hf-accent);
+}
+
+body.hf-home .hf-eyebrow::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--hf-line);
+}
+
+@media (max-width: 860px) {
+  body.hf-home .hf-pillars {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+/* ==========================
+   Section heads
+   ========================== */
+body.hf-home .hf-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+body.hf-home .hf-head-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--hf-ink);
+}
+
+body.hf-home .hf-chip {
+  flex: none;
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  color: var(--hf-accent-text);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(196, 93, 58, 0.25);
+  border-radius: 9999px;
+}
+
+body.hf-home .hf-rule {
+  flex: 1;
+  min-width: 24px;
+  height: 1px;
+  background: var(--hf-line);
+}
+
+body.hf-home .hf-all {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--hf-accent-text);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(168, 74, 45, 0.45);
+  border-radius: 9999px;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+body.hf-home .hf-all:hover {
+  color: #ffffff;
+  background: var(--hf-accent-text);
+  border-color: var(--hf-accent-text);
+}
+
+body.hf-home .hf-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+body.hf-home .hf-all:hover .hf-arrow,
+body.hf-home .hf-details:hover .hf-arrow {
+  transform: translateX(3px);
+}
+
+/* Small mono head with index chip (the Milestones style) */
+body.hf-home .hf-head-sm {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--hf-muted);
+}
+
+/* ==========================
+   Milestones rail (the home-alt-3 card)
+   ========================== */
+body.hf-home .hf-rail {
+  position: relative;
+  z-index: 1;
+  padding: 36px 0 44px;
+  background: rgba(255, 255, 255, 0.55);
+  border-top: 1px solid var(--hf-line);
+  border-bottom: 1px solid var(--hf-line);
+}
+
+body.hf-home .hf-rail-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 32px;
+  margin-top: 28px;
+}
+
+body.hf-home .hf-rail-list::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--hf-accent) 0%,
+    rgba(196, 93, 58, 0.45) 35%,
+    var(--hf-line) 100%
+  );
+}
+
+body.hf-home .hf-rnode {
+  position: relative;
+  min-width: 0;
+  padding-top: 30px;
+}
+
+body.hf-home .hf-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--hf-accent);
+}
+
+body.hf-home .hf-rnode.is-now .hf-dot {
+  background: var(--hf-accent);
+  animation: nowPulse 2.4s ease-out infinite;
+}
+
+/* Education is the base the rest sits on: a square marker */
+body.hf-home .hf-rnode.is-base .hf-dot {
+  border-color: var(--hf-ink);
+  border-radius: 3px;
+}
+
+body.hf-home .hf-rnode-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--hf-accent-text);
+}
+
+body.hf-home .hf-now {
+  display: inline-block;
+  padding: 1px 8px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  color: #ffffff;
+  background: var(--hf-accent-text);
+  border-radius: 9999px;
+}
+
+body.hf-home .hf-rnode-what {
+  margin-top: 8px;
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+body.hf-home .hf-rnode-where {
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--hf-muted);
+}
+
+@media (max-width: 720px) {
+  body.hf-home .hf-rail {
+    padding: 28px 0 32px;
+  }
+
+  body.hf-home .hf-rail-list {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 22px;
+    margin-top: 22px;
+  }
+
+  body.hf-home .hf-rail-list::before {
+    top: 8px;
+    bottom: 8px;
+    left: 6px;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(
+      180deg,
+      var(--hf-accent) 0%,
+      rgba(196, 93, 58, 0.45) 35%,
+      var(--hf-line) 100%
+    );
+  }
+
+  body.hf-home .hf-rnode {
+    padding-top: 0;
+    padding-left: 32px;
+  }
+
+  body.hf-home .hf-dot {
+    top: 3px;
+  }
+
+  body.hf-home .hf-rnode-what {
+    margin-top: 4px;
+  }
+}
+
+/* ==========================
+   Featured Projects: the Projects page card
+   ========================== */
+body.hf-home .hf-work {
+  position: relative;
+  z-index: 1;
+  padding: 64px 0;
+}
+
+body.hf-home .hf-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Cards are not links, so they do not lift; the border warms on hover */
+body.hf-home .hf-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px 16px 8px;
+  background: var(--hf-paper);
+  border: 1px solid var(--hf-line);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  transition:
+    box-shadow 0.35s var(--hf-ease),
+    border-color 0.35s ease;
+}
+
+body.hf-home .hf-card:hover {
+  border-color: var(--hf-accent);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.07);
+}
+
+@supports (grid-template-rows: subgrid) {
+  body.hf-home .hf-card {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-content: start;
+  }
+
+  body.hf-home .hf-card-head {
+    flex: none;
+  }
+
+  body.hf-home .hf-tech {
+    align-content: start;
+  }
+
+  body.hf-home .hf-result,
+  body.hf-home .hf-links {
+    align-self: start;
+  }
+}
+
+body.hf-home .hf-plate {
+  margin: 0;
+}
+
+body.hf-home .hf-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1024 / 505;
+  object-fit: contain;
+  object-position: center;
+  background: var(--hf-ink);
+  border: 1px solid var(--hf-ink);
+  border-radius: 6px;
+}
+
+body.hf-home .hf-plate figcaption {
+  padding: 8px 2px 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  color: var(--hf-muted);
+}
+
+body.hf-home .hf-card-head {
+  flex: 1;
+  margin: 16px 0 14px;
+}
+
+body.hf-home .hf-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--hf-ink);
+  transition: color 0.2s ease;
+}
+
+body.hf-home .hf-card:hover h3 {
+  color: var(--hf-accent-text);
+}
+
+body.hf-home .hf-when {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--hf-muted);
+}
+
+body.hf-home .hf-line {
+  margin-top: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--hf-muted);
+}
+
+body.hf-home .hf-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+body.hf-home .hf-tech li {
+  padding: 2px 9px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--hf-ink);
+  background: #fbfaf7;
+  border: 1px solid var(--hf-line);
+  border-radius: 3px;
+}
+
+body.hf-home .hf-result {
+  padding-left: 14px;
+  border-left: 3px solid var(--hf-accent);
+  font-size: 0.96875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--hf-ink);
+}
+
+body.hf-home .hf-result-label {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hf-muted);
+}
+
+body.hf-home .hf-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  margin-top: 16px;
+  padding-top: 4px;
+  border-top: 1px solid var(--hf-line);
+}
+
+body.hf-home .hf-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 0 16px;
+}
+
+body.hf-home .hf-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--hf-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+body.hf-home .hf-links a:hover {
+  color: var(--hf-ink);
+  text-decoration-thickness: 2px;
+}
+
+body.hf-home .hf-links a i {
+  font-size: 1.05em;
+}
+
+body.hf-home .hf-links .hf-details {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--hf-ink);
+  text-decoration: none;
+}
+
+body.hf-home .hf-links .hf-details:hover {
+  color: var(--hf-accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+@media (max-width: 1000px) {
+  body.hf-home .hf-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Two columns leave the third card alone: lay it out wide instead */
+@media (min-width: 621px) and (max-width: 1000px) {
+  body.hf-home .hf-card:nth-child(3) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 24px;
+  }
+
+  body.hf-home .hf-card:nth-child(3) .hf-plate {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+  }
+
+  body.hf-home .hf-card:nth-child(3) > :not(.hf-plate) {
+    grid-column: 2;
+  }
+
+  body.hf-home .hf-card:nth-child(3) .hf-card-head {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  body.hf-home .hf-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.hf-home .hf-head {
+    flex-wrap: wrap;
+    row-gap: 14px;
+  }
+
+  body.hf-home .hf-head-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* ==========================
+   Closing contact band
+   ========================== */
+body.hf-home .hf-contact {
+  position: relative;
+  z-index: 1;
+  padding: 0 0 72px;
+}
+
+body.hf-home .hf-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  padding: 44px 48px;
+  color: #f5f4f1;
+  background-color: var(--hf-ink);
+  background-image:
+    linear-gradient(rgba(240, 169, 141, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240, 169, 141, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  border: 1px solid var(--hf-ink);
+  border-top: 3px solid var(--hf-accent);
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(28, 26, 23, 0.14);
+}
+
+body.hf-home .hf-band-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #d9d6cf;
+}
+
+body.hf-home .hf-band-eyebrow span {
+  padding: 2px 9px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  color: #f0a98d;
+  border: 1px solid rgba(240, 169, 141, 0.45);
+  border-radius: 9999px;
+}
+
+body.hf-home .hf-band h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.625rem, 3vw, 2.125rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #f5f4f1;
+}
+
+body.hf-home .hf-band-text p:last-child {
+  margin-top: 14px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #d9d6cf;
+}
+
+body.hf-home .hf-channels {
+  border-top: 1px solid rgba(245, 244, 241, 0.35);
+}
+
+body.hf-home .hf-channels li {
+  border-bottom: 1px solid rgba(245, 244, 241, 0.14);
+}
+
+body.hf-home .hf-channels a {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: baseline;
+  padding: 14px 6px;
+  color: #f5f4f1;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+body.hf-home .hf-channels a:hover {
+  background: rgba(245, 244, 241, 0.06);
+}
+
+body.hf-home .hf-channels a:focus-visible {
+  outline-color: #f0a98d;
+}
+
+body.hf-home .hf-channel-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d9d6cf;
+}
+
+body.hf-home .hf-channel-label i {
+  width: 1em;
+  font-size: 1.15em;
+  text-align: center;
+  color: #f0a98d;
+}
+
+body.hf-home .hf-channel-value {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+body.hf-home .hf-channel-primary .hf-channel-value {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: #f0a98d;
+}
+
+body.hf-home .hf-channels a:hover .hf-channel-value {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1000px) {
+  body.hf-home .hf-band {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 36px 36px;
+  }
+}
+
+@media (max-width: 620px) {
+  body.hf-home .hf-band {
+    padding: 30px 22px;
+  }
+}
+
+/* ==========================
+   Responsive rhythm
+   ========================== */
+@media (max-width: 999px) {
+  body.hf-home {
+    --hf-pad: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  body.hf-home {
+    --hf-pad: 20px;
+  }
+
+  body.hf-home .hf-work {
+    padding: 48px 0;
+  }
+
+  body.hf-home .hf-contact {
+    padding-bottom: 56px;
+  }
+}
+
+@media (max-width: 480px) {
+  body.hf-home {
+    --hf-pad: 16px;
+  }
+
+  body.hf-home .hf-medal-name {
+    font-size: 0.9375rem;
+  }
+
+  body.hf-home .hf-medal-note {
+    font-size: 0.75rem;
+  }
+
+  body.hf-home .hf-channels a {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+  }
+}
+
+@media (hover: none) {
+  body.hf-home .hf-badge-swing.is-swinging {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.hf-home .hf-badge-swing.is-swinging {
+    animation: none;
+  }
+
+  body.hf-home .hf-rnode.is-now .hf-dot {
+    animation: none;
+    box-shadow: 0 0 0 4px rgba(196, 93, 58, 0.18);
+  }
+
+  body.hf-home .hf-main *,
+  body.hf-home .hf-main *::before,
+  body.hf-home .hf-main *::after {
+    transition: none !important;
+  }
+
+  body.hf-home .hf-all:hover .hf-arrow,
+  body.hf-home .hf-details:hover .hf-arrow {
+    transform: none;
+  }
+}
+
+/* ===== Variant A overrides ===== */
+/* Home final, variant A: "Badge-led".
+   The ID badge and the medal shelf carry the
+   identity; there are no pillars. Order: hero + badge + medals, Milestones,
+   Featured Projects, contact. The shared base already lays this out; this
+   file only adds the touches specific to A. */
+
+/* --- The medal shelf is one card; the 'Results' label lives inside it --- */
+body.hf-a .hf-shelf {
+  position: relative;
+  padding: 14px 20px 16px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--hf-line);
+  border-radius: 8px;
+}
+
+/* The thin ledge under the card (moved up from the inner list) */
+body.hf-a .hf-shelf::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -6px;
+  height: 6px;
+  background: linear-gradient(180deg, #ddd8cf, #eae6df);
+  border: 1px solid var(--hf-line);
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+}
+
+body.hf-a .hf-shelf-list {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+body.hf-a .hf-shelf-list::after {
+  display: none;
+}
+
+/* Wide: the label is the card's left cell, set off by a thin divider */
+@media (min-width: 1200px) {
+  body.hf-a .hf-shelf {
+    grid-template-columns: 112px minmax(0, 1fr);
+    column-gap: 20px;
+  }
+
+  body.hf-a .hf-shelf-title {
+    align-self: stretch;
+    justify-content: center;
+    padding-right: 16px;
+    border-right: 1px solid var(--hf-line);
+  }
+}
+
+/* Narrow screens keep the label above the medals, inside the card */
+@media (max-width: 999px) {
+  body.hf-a .hf-shelf {
+    padding: 16px 12px 18px;
+  }
+}
+
+/* --- Landing screen: the card rests at the bottom of the first screen,
+       with a little more air than before --- */
+@media (min-width: 1000px) {
+  body.hf-a {
+    --hf-header-h: 91px;
+    --hf-hero-top: 32px;
+  }
+
+  body.hf-a .hero {
+    min-height: calc(100vh - var(--hf-header-h));
+    min-height: calc(100svh - var(--hf-header-h));
+    grid-template-rows: 1fr auto;
+    row-gap: 28px;
+    padding-bottom: 30px;
+  }
+}
+
+/* Tall screens: more room above the row */
+@media (min-width: 1000px) and (min-height: 860px) {
+  body.hf-a {
+    --hf-hero-top: 52px;
+  }
+}
+
+/* Short screens: tighten a little so the card still lands on screen */
+@media (min-width: 1000px) and (max-height: 720px) {
+  body.hf-a {
+    --hf-hero-top: 20px;
+  }
+
+  body.hf-a .hero {
+    row-gap: 22px;
+    padding-bottom: 26px;
+  }
+}
+
+/* --- Fine tuning for the label cell and medium-wide screens --- */
+@media (min-width: 1200px) {
+  body.hf-a .hf-shelf-title span {
+    font-size: 0.6875rem;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+}
+
+/* 1200 to 1359: a little less width per medal so notes stay on two lines */
+@media (min-width: 1200px) and (max-width: 1359px) {
+  body.hf-a .hf-shelf {
+    column-gap: 16px;
+  }
+
+  body.hf-a .hf-shelf-list {
+    gap: 0 12px;
+  }
+
+  body.hf-a .hf-medal {
+    gap: 10px;
+  }
+
+  body.hf-a .hf-medal-art {
+    width: 62px;
+    height: 71px;
+  }
+}
+
+/* Short windows: let the photo give a little height so the card still
+   rests on the first screen */
+@media (min-width: 1000px) and (max-height: 700px) {
+  body.hf-a {
+    --hf-photo: min(clamp(260px, 40vw - 140px, 380px), max(260px, calc(100vh - 318px)));
+  }
+}
+
+/* Very short windows (about 680px tall or less): a slightly smaller name
+   and medals, so the card still rests on the first screen */
+@media (min-width: 1000px) and (max-height: 680px) {
+  body.hf-a .heading-home {
+    font-size: clamp(2.5rem, 4vw, 3.25rem);
+  }
+
+  body.hf-a .hf-medal-art {
+    width: 62px;
+    height: 71px;
+  }
+}

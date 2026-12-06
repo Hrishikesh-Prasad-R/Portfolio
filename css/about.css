@@ -1,0 +1,256 @@
+/* About Me option 2: "Terminal card".
+   Loaded after style.css on about.html only. Every rule is scoped
+   under body.about-terminal so nothing reaches the other pages. */
+
+body.about-terminal {
+  --t-surface: #1c1a17;
+  --t-bar: #262320;
+  --t-line: #3a362f;
+  --t-text: #f5f4f1;
+  --t-sub: #d9d6cf;
+  --t-dim: #b5afa5;
+  --t-key: #f0a98d;
+  --t-dot-1: #d0704d;
+  --t-dot-2: #a8836a;
+  --t-dot-3: #6b645a;
+}
+
+/* --- Window shell --- */
+.about-terminal .about-me.term {
+  /* Sit above the fixed decorative curves, which would otherwise show
+     through the dark surface */
+  position: relative;
+  z-index: 1;
+  padding: 0;
+  overflow: hidden;
+  color: var(--t-sub);
+  background: var(--t-surface);
+  border: 1px solid #13110f;
+  border-radius: 14px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 18px 50px rgba(28, 26, 23, 0.18),
+    0 4px 12px rgba(28, 26, 23, 0.1);
+}
+
+/* --- Title bar --- */
+.about-terminal .term-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 11px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--t-dim);
+  background: var(--t-bar);
+  border-bottom: 1px solid var(--t-line);
+}
+
+.about-terminal .term-dots {
+  display: inline-flex;
+  flex: none;
+  gap: 7px;
+}
+
+.about-terminal .term-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--t-dot-1);
+}
+
+.about-terminal .term-dots span:nth-child(2) {
+  background: var(--t-dot-2);
+}
+
+.about-terminal .term-dots span:nth-child(3) {
+  background: var(--t-dot-3);
+}
+
+.about-terminal .term-file {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  letter-spacing: 0.02em;
+}
+
+.about-terminal .term-meta {
+  flex: none;
+  padding: 1px 8px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--t-line);
+  border-radius: 4px;
+}
+
+/* --- Body --- */
+.about-terminal .term-body {
+  padding: 36px 44px 32px;
+}
+
+.about-terminal .term .about-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5ch;
+  margin-bottom: 22px;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--t-text);
+}
+
+.about-terminal .term-hash {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--t-key);
+}
+
+/* Key-value lines */
+.about-terminal .term-kv {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 20px;
+  row-gap: 6px;
+  margin: 0 0 28px;
+  padding: 14px 0 14px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  border-left: 2px solid rgba(240, 169, 141, 0.35);
+}
+
+.about-terminal .term-kv > div {
+  display: contents;
+}
+
+.about-terminal .term-kv dt {
+  font-weight: 500;
+  color: var(--t-key);
+}
+
+.about-terminal .term-kv dt::after {
+  content: ":";
+  color: var(--t-dim);
+}
+
+.about-terminal .term-kv dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--t-text);
+  overflow-wrap: anywhere;
+}
+
+/* Prose in the normal body font */
+.about-terminal .term-prose {
+  padding-top: 24px;
+  border-top: 1px dashed var(--t-line);
+}
+
+.about-terminal .about-me.term .term-prose p {
+  max-width: 68ch;
+  margin-bottom: 14px;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--t-sub);
+  overflow-wrap: break-word;
+}
+
+.about-terminal .about-me.term .term-prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Static prompt with a block cursor. No animation on purpose. */
+.about-terminal .about-me.term p.term-prompt {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  margin: 26px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--t-dim);
+}
+
+.about-terminal .term-ps {
+  color: var(--t-key);
+}
+
+.about-terminal .term-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  background: var(--t-sub);
+  opacity: 0.85;
+}
+
+/* Focus stays visible on the dark surface if a link is ever added */
+.about-terminal .term a {
+  color: var(--t-key);
+}
+
+.about-terminal .term :focus-visible {
+  outline: 2px solid var(--t-key);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* --- Small screens --- */
+@media (max-width: 768px) {
+  .about-terminal .about-me.term {
+    padding: 0;
+  }
+
+  .about-terminal .term-body {
+    padding: 28px 24px 24px;
+  }
+
+  .about-terminal .term .about-heading {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-terminal .term-bar {
+    gap: 10px;
+    padding: 10px 14px;
+  }
+
+  .about-terminal .term-meta {
+    display: none;
+  }
+
+  .about-terminal .term-body {
+    padding: 24px 18px 20px;
+  }
+
+  /* Keys sit above their values so long values get the full width */
+  .about-terminal .term-kv {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    padding: 10px 0 10px 14px;
+    font-size: 0.8125rem;
+  }
+
+  .about-terminal .term-kv dd {
+    margin-bottom: 10px;
+  }
+
+  .about-terminal .term-kv > div:last-child dd {
+    margin-bottom: 0;
+  }
+
+  .about-terminal .about-me.term .term-prose p {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-terminal .about-me.term,
+  .about-terminal .about-me.term * {
+    transition: none;
+    animation: none;
+  }
+}

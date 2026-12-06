@@ -3,183 +3,230 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects - Hrishikesh</title>
-    <meta name="description" content="Portfolio of projects by Hrishikesh R Prasad.">
+    <title>Projects | Hrishikesh R Prasad</title>
+    <meta name="description" content="Projects by Hrishikesh R Prasad: InfoVac (2nd place, Kobie Launchpad Hackathon), a rule-first data quality agent, and high availability Jenkins on Kubernetes.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hrishikesh R Prasad">
+    <meta property="og:title" content="Projects | Hrishikesh R Prasad">
+    <meta property="og:description" content="InfoVac (2nd place, Kobie Launchpad Hackathon), a data quality agent (Top 11 of 450+ teams, IIT-M VISA AI Hackathon), and Jenkins with failover inside 30 seconds on Kubernetes.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Projects | Hrishikesh R Prasad">
+    <meta name="twitter:description" content="Agentic systems, data quality pipelines and Kubernetes infrastructure, with live demos and repos.">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="icon" type="image/png" href="assets/images/circular_logo-modified.png">
 </head>
 
-<body>
+<body class="page-projects">
 
-    <!-- Floating background shapes -->
-    <div class="bg-shapes">
-        <div class="bg-shape"></div>
-        <div class="bg-shape"></div>
-        <div class="bg-shape"></div>
-        <div class="bg-shape"></div>
-        <div class="bg-shape"></div>
-        <div class="bg-shape"></div>
-        <div class="bg-shape"></div>
-    </div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header>
         <div class="navbar">
             <a href="/" class="logo">
                 <span class="logo-text">Hrishikesh</span>
             </a>
-            <div class="non-image">
+            <nav class="non-image" aria-label="Main">
+                <a href="/">Home</a>
                 <a href="/about">About</a>
+                <a href="/projects" aria-current="page">Projects</a>
                 <a href="/contacts">Contact</a>
-            </div>
+            </nav>
         </div>
     </header>
 
-    <div class="hero-projects">
+    <main id="main">
 
-        <!-- Projects Header Section -->
-        <section class="projects-header-section">
-            <h1 class="projects-main-heading">Projects</h1>
-            <p class="projects-main-description">Building things that work. Each project represents a different problem I found interesting enough to solve—ranging from AI/ML pipelines to cryptography and computer vision.</p>
+        <section class="intro" aria-labelledby="projects-title">
+            <h1 id="projects-title">Projects</h1>
+            <p>A few things I have built. Live demos and repos are linked under each one.</p>
         </section>
 
-        <div class="projects-not-non">
-            <h2 class="projects-heading">
-                <span class="line"></span>
-                All Projects
-                <span class="line"></span>
-            </h2>
+        <ol class="entries">
 
-            <div class="projects-container">
-                <!-- Project 1: GenAI DQS Agent -->
-                <div class="project-card" data-project-num="01">
-                    <div class="project-thumbnail-wrapper">
-                        <div class="project-thumbnail" style="background-image: url('assets/images/genai-dqs.png');"></div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-tech">
-                            <span>Python</span>
-                            <span>FastAPI</span>
-                            <span>Gemini</span>
-                        </div>
-                        <h3 class="project-title">GenAI Data Quality Agent</h3>
-                        <p class="project-description">Top 11 Finalist at IIT-M VISA AI Hackathon. Rule-first validation pipeline with failure-resilient error isolation and audit logging.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/Hrishikesh-Prasad-R/IITM-VISA-Hackathon" target="_blank" class="project-link-icon github-link" title="View on GitHub">
-                                <i class="fa fa-github"></i>
-                            </a>
-                            <a href="https://iitm-visa-hackathon.onrender.com/" target="_blank" class="project-link-icon live-link" title="Live Demo">
-                                <i class="fa fa-external-link"></i>
-                            </a>
-                        </div>
-                    </div>
+            <!-- 1: InfoVac -->
+            <li class="entry" id="infovac">
+                <div class="entry-head">
+                    <h2>InfoVac</h2>
+                    <p class="entry-when">Jul 2026</p>
+                    <p class="entry-line">Agentic competitive intelligence over live web data. Hybrid retrieval, deterministic verification, every claim cited.</p>
                 </div>
+                <div class="entry-aside">
+                    <figure class="plate">
+                        <img src="assets/images/infovac.png" width="1833" height="1003" loading="lazy" decoding="async" alt="InfoVac home screen: Loyalty Program Intelligence search box with Single Program and Compare Programs tabs, and popular analyses for Starbucks Rewards, Marriott Bonvoy, Delta SkyMiles and Sephora Beauty Insider.">
+                        <figcaption>Screenshot of the live demo</figcaption>
+                    </figure>
+                    <ul class="links">
+                        <li><a href="https://infovac-kobie.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fa fa-external-link" aria-hidden="true"></i>Live demo<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="assets/docs/infovac-sample-report-starbucks-vs-mcdonalds.pdf" target="_blank" rel="noopener noreferrer"><i class="fa fa-file-pdf-o" aria-hidden="true"></i>Sample report<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Hrishikesh-Prasad-R/info-vac" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i>Repo<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+                <div class="entry-foot">
+                    <ul class="tech" aria-label="Technologies">
+                        <li>LangGraph</li>
+                        <li>FastAPI</li>
+                        <li>PostgreSQL</li>
+                        <li>Qdrant</li>
+                        <li>Gemini API</li>
+                        <li>Pydantic</li>
+                    </ul>
+                    <p class="result"><span class="result-label">Result</span>2nd place at the Kobie Launchpad Hackathon, Jul 2026. Rs. 75,000 and an internship offer.</p>
+                </div>
+            </li>
 
-                <!-- Project 2: CAPTCHA Solver -->
-                <div class="project-card" data-project-num="02">
-                    <div class="project-thumbnail-wrapper">
-                        <div class="project-thumbnail" style="background-image: url('assets/images/captcha-solver.png');"></div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-tech">
-                            <span>Python</span>
-                            <span>YOLOv8</span>
-                            <span>Streamlit</span>
-                        </div>
-                        <h3 class="project-title">CAPTCHA Solver</h3>
-                        <p class="project-description">AI-driven CAPTCHA solver supporting text, math, and object CAPTCHAs with YOLOv8 detection. Average solving time: 0.81 seconds.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/Hrishikesh-Prasad-R/captcha-solver-analyzer" target="_blank" class="project-link-icon github-link" title="View on GitHub">
-                                <i class="fa fa-github"></i>
-                            </a>
-                            <a href="https://captcha-analyser.streamlit.app/" target="_blank" class="project-link-icon live-link" title="Live Demo">
-                                <i class="fa fa-external-link"></i>
-                            </a>
-                        </div>
-                    </div>
+            <!-- 2: GenAI Data Quality Agent -->
+            <li class="entry" id="genai-dqs">
+                <div class="entry-head">
+                    <h2>GenAI Data Quality Agent</h2>
+                    <p class="entry-when">IIT-M VISA AI Hackathon, Jan 2026</p>
+                    <p class="entry-line">Rules validate first and the LLM decides only inside set limits. Failures are isolated and every decision is audit-logged.</p>
                 </div>
+                <div class="entry-aside">
+                    <figure class="plate">
+                        <img src="assets/images/genai-dqs.png" width="1024" height="508" loading="lazy" decoding="async" alt="Batch analysis report in the GenAI DQS Agent web app, showing a data quality score of 98, a SAFE_TO_USE label and a generated executive summary.">
+                        <figcaption>Screenshot of the live demo</figcaption>
+                    </figure>
+                    <ul class="links">
+                        <li><a href="https://iitm-visa-hackathon.onrender.com/" target="_blank" rel="noopener noreferrer"><i class="fa fa-external-link" aria-hidden="true"></i>Live demo<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Hrishikesh-Prasad-R/IITM-VISA-Hackathon" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i>Repo<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+                <div class="entry-foot">
+                    <ul class="tech" aria-label="Technologies">
+                        <li>Python</li>
+                        <li>FastAPI</li>
+                        <li>Gemini API</li>
+                    </ul>
+                    <p class="result"><span class="result-label">Result</span>Top 11 finalist among 450+ teams at the IIT-M VISA AI Hackathon 2026.</p>
+                </div>
+            </li>
 
-                <!-- Project 3: Post-Quantum Cryptography -->
-                <div class="project-card" data-project-num="03">
-                    <div class="project-thumbnail-wrapper">
-                        <div class="project-thumbnail" style="background-image: url('assets/images/pqc-crypto.png');"></div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-tech">
-                            <span>Python</span>
-                            <span>Kyber768</span>
-                            <span>Streamlit</span>
-                        </div>
-                        <h3 class="project-title">Post-Quantum Cryptography</h3>
-                        <p class="project-description">Hybrid secure-messaging with Kyber768 + Dilithium3 + AES-256-GCM. Includes attack simulations and performance benchmarks.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/Hrishikesh-Prasad-R/crypto-project" target="_blank" class="project-link-icon github-link" title="View on GitHub">
-                                <i class="fa fa-github"></i>
-                            </a>
-                            <a href="https://crypto-mini-proj.streamlit.app/" target="_blank" class="project-link-icon live-link" title="Live Demo">
-                                <i class="fa fa-external-link"></i>
-                            </a>
-                        </div>
-                    </div>
+            <!-- 3: HA Jenkins -->
+            <li class="entry" id="ha-jenkins">
+                <div class="entry-head">
+                    <h2>High Availability Jenkins on Kubernetes</h2>
+                    <p class="entry-when">HPE Career Preview Program, Mar to Jun 2026</p>
+                    <p class="entry-line">Active-standby Jenkins on Kubernetes with custom leader election on the Lease API, so only one instance is ever active.</p>
                 </div>
+                <div class="entry-aside">
+                    <figure class="plate">
+                        <img src="assets/images/ha-jenkins-architecture.svg" width="1024" height="505" loading="lazy" decoding="async" alt="Diagram: two Jenkins controllers as StatefulSet pods, each with a leader-election sidecar competing for a Kubernetes Lease. Controller A is active, Controller B is on standby, and both use shared persistent storage. If the active one dies, the standby takes the lease in 30 seconds or less.">
+                        <figcaption>Architecture diagram</figcaption>
+                    </figure>
+                    <ul class="links">
+                        <li><a href="https://github.com/Nischay912/Jenkins_HA_K8s" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i>Repo<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+                <div class="entry-foot">
+                    <ul class="tech" aria-label="Technologies">
+                        <li>Kubernetes</li>
+                        <li>StatefulSets</li>
+                        <li>Lease API</li>
+                        <li>Sidecar containers</li>
+                        <li>Helm</li>
+                        <li>Jenkins</li>
+                    </ul>
+                    <p class="result"><span class="result-label">Result</span>Automatic failover within 30 seconds.</p>
+                </div>
+            </li>
 
-                <!-- Project 4: Cyberbullying Detection -->
-                <div class="project-card" data-project-num="04">
-                    <div class="project-thumbnail-wrapper">
-                        <div class="project-thumbnail" style="background-image: url('assets/images/Amazon-clone.png');"></div>
+            <!-- 4: Cyberbullying -->
+            <li class="entry" id="cyberbullying">
+                <div class="entry-head">
+                    <h2>Cyberbullying Detection &amp; Rephrasing</h2>
+                    <p class="entry-when">IEEE CS Bangalore, Apr to Sept 2025</p>
+                    <p class="entry-line">Detects toxic messages, classifies the type of hate and suggests a cleaner rewrite.</p>
+                </div>
+                <div class="entry-aside">
+                    <figure class="plate">
+                        <div class="plate-type" aria-hidden="true">
+                        <p class="plate-big">87.3<small>% F1</small></p>
+                        <p class="plate-small">on Dravidian text<br>84% F1 on English</p>
                     </div>
-                    <div class="project-info">
-                        <div class="project-tech">
-                            <span>mBERT</span>
-                            <span>RoBERTa</span>
-                            <span>NLP</span>
-                        </div>
-                        <h3 class="project-title">Cyberbullying Detection</h3>
-                        <p class="project-description">Multilingual toxic content detection achieving 87.3% F1 on Dravidian texts. IEEE CS Bangalore internship project with hate-type classification.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/Hrishikesh-Prasad-R" target="_blank" class="project-link-icon github-link" title="View on GitHub">
-                                <i class="fa fa-github"></i>
-                            </a>
-                        </div>
+                        <figcaption>Evaluation results</figcaption>
+                    </figure>
                 </div>
+                <div class="entry-foot">
+                    <ul class="tech" aria-label="Technologies">
+                        <li>mBERT</li>
+                        <li>RoBERTa</li>
+                        <li>T5-base</li>
+                    </ul>
+                    <p class="result"><span class="result-label">Result</span>87.3% F1 on Dravidian text and 84% F1 on English.</p>
                 </div>
+            </li>
 
-                <!-- Project 5: Amazon Clone -->
-                <div class="project-card" data-project-num="05">
-                    <div class="project-thumbnail-wrapper">
-                        <div class="project-thumbnail" style="background-image: url('assets/images/Amazon-clone.png');"></div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-tech">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                        </div>
-                        <h3 class="project-title">Amazon Clone Frontend</h3>
-                        <p class="project-description">A responsive e-commerce frontend replicating Amazon's core UI components, navigation, and product grids using pure CSS and JavaScript.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/Hrishikesh-Prasad-R/amazon-clone-frontend" target="_blank" class="project-link-icon github-link" title="View on GitHub">
-                                <i class="fa fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
+            <!-- 5: CAPTCHA Solver -->
+            <li class="entry" id="captcha">
+                <div class="entry-head">
+                    <h2>CAPTCHA Solver</h2>
+                    <p class="entry-line">Solves text, math and object CAPTCHAs, with YOLOv8 doing the object detection.</p>
                 </div>
-            </div>
-        </div>
-    </div>
+                <div class="entry-aside">
+                    <figure class="plate">
+                        <img src="assets/images/captcha-solver.png" width="1024" height="503" loading="lazy" decoding="async" alt="CAPTCHA Solver Streamlit app with an object CAPTCHA grid of street photos, a traffic light detected and a confidence reading.">
+                        <figcaption>Screenshot of the live demo</figcaption>
+                    </figure>
+                    <ul class="links">
+                        <li><a href="https://captcha-analyser.streamlit.app/" target="_blank" rel="noopener noreferrer"><i class="fa fa-external-link" aria-hidden="true"></i>Live demo<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Hrishikesh-Prasad-R/captcha-solver-analyzer" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i>Repo<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+                <div class="entry-foot">
+                    <ul class="tech" aria-label="Technologies">
+                        <li>Python</li>
+                        <li>YOLOv8</li>
+                        <li>Streamlit</li>
+                    </ul>
+                    <p class="result"><span class="result-label">Result</span>0.81 s average solving time.</p>
+                </div>
+            </li>
+
+            <!-- 6: Post-Quantum Cryptography -->
+            <li class="entry" id="pqc">
+                <div class="entry-head">
+                    <h2>Post-Quantum Cryptography Messaging</h2>
+                    <p class="entry-line">Hybrid Kyber768, Dilithium3 and AES-256-GCM messaging, with attack simulations and benchmarks.</p>
+                </div>
+                <div class="entry-aside">
+                    <figure class="plate">
+                        <img src="assets/images/pqc-crypto.png" width="1024" height="505" loading="lazy" decoding="async" alt="Post-Quantum vs Classical Cryptography Streamlit app on its Performance Benchmarks tab, with a results table below the benchmark controls.">
+                        <figcaption>Screenshot of the live demo</figcaption>
+                    </figure>
+                    <ul class="links">
+                        <li><a href="https://crypto-mini-proj.streamlit.app/" target="_blank" rel="noopener noreferrer"><i class="fa fa-external-link" aria-hidden="true"></i>Live demo<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Hrishikesh-Prasad-R/crypto-project" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i>Repo<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+                <div class="entry-foot">
+                    <ul class="tech" aria-label="Technologies">
+                        <li>Python</li>
+                        <li>Kyber768</li>
+                        <li>Dilithium3</li>
+                        <li>AES-256-GCM</li>
+                        <li>Streamlit</li>
+                    </ul>
+                </div>
+            </li>
+
+        </ol>
+
+    </main>
 
     <footer>
-        <span>&copy; 2025 Hrishikesh R Prasad</span>
+        <span>&copy; 2026 Hrishikesh R Prasad</span>
         <div class="footer-icons">
             <p>Get in Touch</p>
-            <a href="https://www.instagram.com/hrishikesh.r.p/" target="_blank" aria-label="Instagram" class="instagram-icon">
-                <i class="fa fa-instagram"></i>
+            <a href="https://www.instagram.com/hrishikesh.r.p/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="instagram-icon">
+                <i class="fa fa-instagram" aria-hidden="true"></i>
             </a>
-            <a href="https://www.linkedin.com/in/hrishikeshrprasad/" target="_blank" aria-label="LinkedIn" class="linkedin-icon">
-                <i class="fa fa-linkedin"></i>
+            <a href="https://www.linkedin.com/in/hrishikeshrprasad/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="linkedin-icon">
+                <i class="fa fa-linkedin" aria-hidden="true"></i>
             </a>
-            <a href="https://github.com/Hrishikesh-Prasad-R" target="_blank" aria-label="GitHub" class="github-icon">
-                <i class="fa fa-github"></i>
+            <a href="https://github.com/Hrishikesh-Prasad-R" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="github-icon">
+                <i class="fa fa-github" aria-hidden="true"></i>
             </a>
         </div>
     </footer>

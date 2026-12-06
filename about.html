@@ -6,10 +6,11 @@
     <title>About - Hrishikesh</title>
     <meta name="description" content="About Hrishikesh R Prasad - Education, skills, and background.">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/about.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="icon" type="image/png" href="assets/images/circular_logo-modified.png">
 </head>
-<body>
+<body class="about-terminal">
 
     <!-- Floating background shapes -->
     <div class="bg-shapes">
@@ -29,6 +30,7 @@
             </a>
             <div class="non-image">
                 <a href="/">Home</a>
+                <a href="/projects">Projects</a>
                 <a href="/contacts">Contact</a>
             </div>
         </div>
@@ -36,77 +38,200 @@
 
     <div class="about-hero">
 
-        <section class="about-me">
-            <h2 class="about-heading">About Me</h2>
-            <p>I'm a Computer Science student at B.M.S. College of Engineering, bridging full-stack development and machine learning. I build systems that are deterministic, explainable, and production-ready.</p>
-            <p>Currently working on multilingual NLP for cyberbullying detection with IEEE CS Bangalore. Previously a Top 11 Finalist at the IIT-M VISA AI Hackathon 2026, where I designed a failure-resilient data quality pipeline that limits AI to an advisory role.</p>
-            <p>I read constantly—fiction, strategy, psychology (Robert Greene in particular). I play chess. I think about performance optimization, both in code and in how I work. Building toward high-impact, scalable work—the kind that compounds over time.</p>
+        <section class="about-me term" aria-labelledby="about-title">
+            <div class="term-bar" aria-hidden="true">
+                <span class="term-dots"><span></span><span></span><span></span></span>
+                <span class="term-file">~/hrishikesh/about.md</span>
+                <span class="term-meta">utf-8</span>
+            </div>
+            <div class="term-body">
+                <h2 class="about-heading" id="about-title"><span class="term-hash" aria-hidden="true">#</span> About Me</h2>
+                <dl class="term-kv">
+                    <div><dt>role</dt><dd>AI Engineering Intern at Kobie, ML Engineering team</dd></div>
+                    <div><dt>studying</dt><dd>CSE, third year, BMS College of Engineering, Bengaluru. Class of 2027, CGPA 9.33</dd></div>
+                    <div><dt>building</dt><dd>ML models at Kobie, in the ML Engineering team</dd></div>
+                    <div><dt>into</dt><dd>AI agents</dd></div>
+                    <div><dt>reading</dt><dd>fiction, strategy, psychology. Robert Greene most of all</dd></div>
+                    <div><dt>plays</dt><dd>chess</dd></div>
+                </dl>
+                <div class="term-prose">
+                    <p>Since August I've been at Kobie, working on KLICs (Kobie Loyalty Interaction Cues), Kobie's agentic personalization capability. The details are under NDA, so that is all I'll say about it. Before that, I took 2nd place at the Kobie Launchpad Hackathon with InfoVac, an agentic competitive intelligence platform.</p>
+                    <p>Earlier this year I interned at HPE, implementing high availability Jenkins on Kubernetes, and I was a Top 11 finalist at the IIT-M VISA AI Hackathon 2026. Outside work I like thinking about performance, both in code and in how I work.</p>
+                </div>
+                <p class="term-prompt" aria-hidden="true"><span class="term-ps">~ $</span><span class="term-cursor"></span></p>
+            </div>
         </section>
+
+        <div class="about-stats" aria-label="Highlights">
+            <div class="stat">
+                <span class="stat-num">3</span>
+                <span class="stat-label">Internships</span>
+                <span class="stat-sub">Kobie, HPE, IEEE CS</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">2<small>nd</small></span>
+                <span class="stat-label">Kobie Launchpad</span>
+                <span class="stat-sub">Hackathon, Jul 2026</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">Top 11</span>
+                <span class="stat-label">of 450+ teams</span>
+                <span class="stat-sub">IIT-M VISA AI Hackathon</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">1,500<small>+</small></span>
+                <span class="stat-label">Registrations</span>
+                <span class="stat-sub">Athernex, which I organized</span>
+            </div>
+        </div>
 
         <!-- Experience Section -->
         <div class="education-section">
-            <h2 class="education-heading">Experience</h2>
+            <h2 class="education-heading section-head" data-n="01">Experience</h2>
             <div class="timeline">
+                <div class="timeline-item is-current">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">Aug 2026 - Present <span class="now-badge">NOW</span></div>
+                    <div class="timeline-content">
+                        <h3>AI Engineering Intern</h3>
+                        <p><strong>Kobie</strong></p>
+                        <p>Working on KLICs (Kobie Loyalty Interaction Cues), Kobie's agentic personalization capability, which turns customer profiles into real-time engagement signals. Details are under NDA.</p>
+                        <div class="tl-tags"><span>ML Engineering team</span><span>Loyalty systems</span></div>
+                    </div>
+                </div>
+
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-date">Apr 2025 – Sept 2025</div>
+                    <div class="timeline-date">Mar 2026 - Jun 2026</div>
+                    <div class="timeline-content">
+                        <h3>Project Intern - Career Preview Program</h3>
+                        <p><strong>Hewlett Packard Enterprise (HPE)</strong></p>
+                        <p>Built a high availability Jenkins setup on Kubernetes using StatefulSets, with a custom leader election on the Lease API and sidecar containers. Automatic failover within 30 seconds, one active instance, state kept on shared persistent storage, deployed with Helm.</p>
+                        <div class="tl-tags"><span>Kubernetes</span><span>StatefulSets</span><span>Lease API</span><span>Helm</span><span>Jenkins</span></div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">Apr 2025 - Sept 2025</div>
                     <div class="timeline-content">
                         <h3>Machine Learning Project Intern</h3>
                         <p><strong>IEEE Computer Society Bangalore Chapter</strong></p>
-                        <p>Developed multilingual cyberbullying detection prototype achieving 87.3% F1 on Dravidian texts. Trained mBERT/RoBERTa classifiers and implemented hate-type classification across Religion, Age, Gender, and Ethnicity categories.</p>
+                        <p>Developed a multilingual cyberbullying detection and toxicity rephrasing system using mBERT and RoBERTa for toxicity detection and T5-base, achieving 87.3% F1 (Dravidian) and 84% F1 (English). Implemented hate-type classification across Religion, Age, Gender, and Ethnicity categories.</p>
+                        <div class="tl-tags"><span>mBERT</span><span>RoBERTa</span><span>T5-base</span></div>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="education-section">
-            <h2 class="education-heading">Education</h2>
-
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-date">2023 – 2027</div>
-                    <div class="timeline-content">
-                        <h3>B.E. in Computer Science and Engineering</h3>
-                        <p>B.M.S. College of Engineering, Bangalore</p>
-                        <p><strong>CGPA:</strong> 9.25 (till date)</p>
-                    </div>
+            <h2 class="education-heading section-head" data-n="02">Education</h2>
+            <div class="edu-grid">
+                <div class="edu-card edu-main">
+                    <span class="edu-score">9.33<small>CGPA</small></span>
+                    <h3>B.E. in Computer Science and Engineering</h3>
+                    <p>B.M.S. College of Engineering, Bangalore</p>
+                    <span class="edu-years">2023 - 2027 · till date</span>
                 </div>
+                <div class="edu-card">
+                    <span class="edu-score">90.1<small>%</small></span>
+                    <h3>Class XII, PCMC</h3>
+                    <p>Sri Kumaran Children's Home Composite Junior College</p>
+                    <span class="edu-years">2021 - 2023</span>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-score">90.3<small>%</small></span>
+                    <h3>Class X, ICSE</h3>
+                    <p>B.N.M. Public School</p>
+                    <span class="edu-years">2021</span>
+                </div>
+            </div>
+        </div>
 
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-date">2021 – 2023</div>
-                    <div class="timeline-content">
-                        <h3>Class XII – PCMC Stream</h3>
-                        <p>Sri Kumaran Children's Home Composite Junior College</p>
-                        <p><strong>Percentage:</strong> 90.1%</p>
-                    </div>
+        <div class="education-section">
+            <h2 class="education-heading section-head" data-n="03">Leadership &amp; Achievements</h2>
+            <div class="ach-grid">
+                <div class="ach-card ach-lg">
+                    <span class="ach-badge">2nd</span>
+                    <h3>Kobie Launchpad Hackathon</h3>
+                    <p>InfoVac, a competitive intelligence agent. Won Rs. 75,000 and an internship offer at Kobie.</p>
+                    <span class="ach-date">Jul 2026</span>
+                </div>
+                <div class="ach-card ach-lg">
+                    <span class="ach-badge">Top 11</span>
+                    <h3>IIT-M VISA AI Hackathon 2026</h3>
+                    <p>Finalist among 450+ teams, for a GenAI-based financial data quality solution.</p>
+                    <span class="ach-date">Jan 2026</span>
+                </div>
+                <div class="ach-card">
+                    <span class="ach-badge">1st</span>
+                    <h3>Phase Shift 2025, BMSCE</h3>
+                    <p>Data dashboarding competition. Won Rs. 5,000 and an internship opportunity at Altair.</p>
+                    <span class="ach-date">Sept 2025</span>
+                </div>
+                <div class="ach-card">
+                    <span class="ach-badge">Organizer</span>
+                    <h3>Secretary &amp; Treasurer, CodeIO</h3>
+                    <p>CSE technical club. Organized Athernex, a national-level 24-hour hackathon with over 1,500 registrations.</p>
+                    <span class="ach-date">Sept 2025 - May 2026</span>
+                </div>
+                <div class="ach-card">
+                    <span class="ach-badge">IISc</span>
+                    <h3>Workshop on Computer Systems and Machine Learning</h3>
+                    <p>Selected participant.</p>
+                    <span class="ach-date">2026</span>
                 </div>
             </div>
         </div>
 
         <div class="skills-container">
-            <h2 class="skills-heading">Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill"><span>Python</span></div>
-                <div class="skill"><span>JavaScript</span></div>
-                <div class="skill"><span>SQL</span></div>
-                <div class="skill"><span>PyTorch</span></div>
-                <div class="skill"><span>HuggingFace</span></div>
-                <div class="skill"><span>Scikit-Learn</span></div>
-                <div class="skill"><span>Pandas</span></div>
-                <div class="skill"><span>NumPy</span></div>
-                <div class="skill"><span>FastAPI</span></div>
-                <div class="skill"><span>Streamlit</span></div>
-                <div class="skill"><span>Git</span></div>
-                <div class="skill"><span>Docker</span></div>
+            <h2 class="skills-heading section-head" data-n="04">Technical Skills</h2>
+            <div class="skill-groups">
+                <div class="skill-group">
+                    <h3><i class="fa fa-code" aria-hidden="true"></i> Languages</h3>
+                    <div class="skills-grid">
+                        <div class="skill"><span>Python</span></div>
+                        <div class="skill"><span>JavaScript</span></div>
+                        <div class="skill"><span>SQL</span></div>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3><i class="fa fa-flask" aria-hidden="true"></i> AI &amp; ML</h3>
+                    <div class="skills-grid">
+                        <div class="skill"><span>PyTorch</span></div>
+                        <div class="skill"><span>HuggingFace</span></div>
+                        <div class="skill"><span>Transformers</span></div>
+                        <div class="skill"><span>LangGraph</span></div>
+                        <div class="skill"><span>RAG</span></div>
+                        <div class="skill"><span>Pydantic</span></div>
+                        <div class="skill"><span>Multi-Agent Systems</span></div>
+                        <div class="skill"><span>Scikit-Learn</span></div>
+                        <div class="skill"><span>Pandas</span></div>
+                        <div class="skill"><span>NumPy</span></div>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3><i class="fa fa-server" aria-hidden="true"></i> Backend &amp; Infra</h3>
+                    <div class="skills-grid">
+                        <div class="skill"><span>FastAPI</span></div>
+                        <div class="skill"><span>REST APIs</span></div>
+                        <div class="skill"><span>PostgreSQL</span></div>
+                        <div class="skill"><span>Qdrant</span></div>
+                        <div class="skill"><span>Docker</span></div>
+                        <div class="skill"><span>Kubernetes</span></div>
+                        <div class="skill"><span>Jenkins</span></div>
+                        <div class="skill"><span>Linux</span></div>
+                        <div class="skill"><span>Git</span></div>
+                        <div class="skill"><span>Streamlit</span></div>
+                    </div>
+                </div>
             </div>
         </div>
 
     </div>
 
     <footer>
-        <span>&copy; 2025 Hrishikesh R Prasad</span>
+        <span>&copy; 2026 Hrishikesh R Prasad</span>
         <div class="footer-icons">
             <p>Get in Touch</p>
             <a href="https://www.instagram.com/hrishikesh.r.p/" target="_blank" aria-label="Instagram" class="instagram-icon">
